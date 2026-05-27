@@ -1,0 +1,24 @@
+# ==========================================
+# 1. FRONTEND (Flutter dans app_moyenne_classe)
+# ==========================================
+frontend/app_moyenne_classe/.dart_tool/
+frontend/app_moyenne_classe/.flutter-plugins
+frontend/app_moyenne_classe/.flutter-plugins-dependencies
+frontend/app_moyenne_classe/.packages
+frontend/app_moyenne_classe/build/
+frontend/app_moyenne_classe/.env
+
+# ==========================================
+# 2. BACKEND (Node.js)
+# ==========================================
+backend/node_modules/
+backend/dist/
+backend/.env
+backend/npm-debug.log*
+
+# ==========================================
+# 3. SYSTÈME ET LOGS
+# ==========================================
+.DS_Store
+*.log
+.vscode/
