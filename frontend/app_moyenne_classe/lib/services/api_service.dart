@@ -5,14 +5,15 @@ import '../models/etudiant.dart';
 
 class ApiService {
   // ✅ Changez cette IP par celle de votre PC (ipconfig/ip addr)
-  static const String baseUrl = 'http://192.168.129.128:3000';
+  static const String baseUrl = 'http://192.168.223.128:3000';
 
   // Timeout pour éviter de bloquer indéfiniment
   static const Duration _timeout = Duration(seconds: 10);
+  static http.Client client = http.Client();
 
   static Future<List<Etudiant>> getEtudiants() async {
     try {
-      final res = await http
+      final res = await client
           .get(Uri.parse('$baseUrl/etudiants'))
           .timeout(_timeout);
       if (res.statusCode == 200) {
@@ -27,7 +28,7 @@ class ApiService {
 
   static Future<Map<String, dynamic>> getStats() async {
     try {
-      final res = await http
+      final res = await client
           .get(Uri.parse('$baseUrl/etudiants/stats'))
           .timeout(_timeout);
       if (res.statusCode == 200) return jsonDecode(res.body);
@@ -38,7 +39,7 @@ class ApiService {
   }
 
   static Future<void> addEtudiant(Etudiant e) async {
-    final res = await http
+    final res = await client
         .post(
           Uri.parse('$baseUrl/etudiants'),
           headers: {'Content-Type': 'application/json'},
@@ -49,7 +50,7 @@ class ApiService {
   }
 
   static Future<void> updateEtudiant(int id, Etudiant e) async {
-    final res = await http
+    final res = await client
         .put(
           Uri.parse('$baseUrl/etudiants/$id'),
           headers: {'Content-Type': 'application/json'},
@@ -60,7 +61,7 @@ class ApiService {
   }
 
   static Future<void> deleteEtudiant(int id) async {
-    final res = await http
+    final res = await client
         .delete(Uri.parse('$baseUrl/etudiants/$id'))
         .timeout(_timeout);
     if (res.statusCode != 200) throw Exception('Erreur suppression: ${res.body}');
@@ -70,7 +71,7 @@ class ApiService {
     try {
       print('🔐 Tentative login: $username');
 
-      final res = await http
+      final res = await client
           .post(
             Uri.parse('$baseUrl/login'),
             headers: {'Content-Type': 'application/json'},
@@ -101,7 +102,7 @@ class ApiService {
     try {
       print('📝 Tentative register: $username');
 
-      final res = await http
+      final res = await client
           .post(
             Uri.parse('$baseUrl/register'),
             headers: {'Content-Type': 'application/json'},
@@ -126,7 +127,7 @@ class ApiService {
 
   static Future<bool> setBiometric(String username, bool enabled) async {
     try {
-      final res = await http
+      final res = await client
           .post(
             Uri.parse('$baseUrl/users/biometric'),
             headers: {'Content-Type': 'application/json'},
@@ -142,7 +143,7 @@ class ApiService {
 
   static Future<bool> isBiometricEnabled(String username) async {
     try {
-      final res = await http
+      final res = await client
           .get(Uri.parse('$baseUrl/users/biometric/$username'))
           .timeout(_timeout);
       if (res.statusCode == 200) {
